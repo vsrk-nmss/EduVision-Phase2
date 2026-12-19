@@ -1,4 +1,3 @@
-
 from flask import Blueprint, request, jsonify, session
 from werkzeug.security import generate_password_hash, check_password_hash
 import sqlite3
@@ -18,20 +17,39 @@ def get_db():
     return connection
 
 
+def validate_credentials(data):
+    if not isinstance(data, dict):
+        return None, None, "Request must contain JSON data"
+
+    username = data.get("username")
+    password = data.get("password")
+
+    if not isinstance(username, str) or not isinstance(password, str):
+        return None, None, "Username and password must be text"
+
+    username = username.strip()
+
+    if not username or not password:
+        return None, None, "Username and password are required"
+
+    if len(username) < 3 or len(username) > 30:
+        return None, None, "Username must be 3 to 30 characters"
+
+    if len(password) < 8 or len(password) > 128:
+        return None, None, "Password must be 8 to 128 characters"
+
+    return username, password, None
+
+
 # REGISTER STUDENT
 @auth_bp.route("/register", methods=["POST"])
 @rate_limit(5, 60)
 def register():
-    data = request.get_json(silent=True) or {}
+    data = request.get_json(silent=True)
+    username, password, error = validate_credentials(data)
 
-    username = data.get("username", "").strip()
-    password = data.get("password", "")
-
-    if not username or not password:
-        return jsonify({"error": "Username and password are required"}), 400
-
-    if len(password) < 8:
-        return jsonify({"error": "Password must be at least 8 characters"}), 400
+    if error:
+        return jsonify({"error": error}), 400
 
     password_hash = generate_password_hash(password)
     connection = get_db()
@@ -42,6 +60,7 @@ def register():
             (username, password_hash, "student")
         )
         connection.commit()
+
         return jsonify({"message": "User registered successfully"}), 201
 
     except sqlite3.IntegrityError:
@@ -55,19 +74,21 @@ def register():
 @auth_bp.route("/login", methods=["POST"])
 @rate_limit(5, 60)
 def login():
-    data = request.get_json(silent=True) or {}
-    username = data.get("username", "").strip()
-    password = data.get("password", "")
+    data = request.get_json(silent=True)
+    username, password, error = validate_credentials(data)
 
-    if not username or not password:
-        return jsonify({"error": "Username and password are required"}), 400
+    if error:
+        return jsonify({"error": error}), 400
 
     connection = get_db()
-    user = connection.execute(
-        "SELECT * FROM users WHERE username = ?",
-        (username,)
-    ).fetchone()
-    connection.close()
+
+    try:
+        user = connection.execute(
+            "SELECT * FROM users WHERE username = ?",
+            (username,)
+        ).fetchone()
+    finally:
+        connection.close()
 
     if user is None or not check_password_hash(user["password_hash"], password):
         return jsonify({"error": "Invalid username or password"}), 401
@@ -76,6 +97,7 @@ def login():
     session["user_id"] = user["id"]
     session["role"] = user["role"]
     session["username"] = user["username"]
+
     log_action("LOGIN")
 
     return jsonify({
@@ -91,6 +113,9 @@ def login():
 # LOGOUT
 @auth_bp.route("/logout", methods=["POST"])
 def logout():
-    log_action("LOGOUT")
+    if session.get("user_id"):
+        log_action("LOGOUT")
+
     session.clear()
+
     return jsonify({"message": "Logout successful"}), 200
