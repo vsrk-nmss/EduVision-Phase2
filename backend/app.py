@@ -1,6 +1,12 @@
+import os
+import sys
+
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, PROJECT_ROOT)
 
 from flask import Flask, jsonify, render_template
 from routes.auth import auth_bp
+from routes.ai_routes import ai_bp
 
 app = Flask(
     __name__,
@@ -9,8 +15,9 @@ app = Flask(
     static_url_path="/static"
 )
 
-# Register authentication routes
 app.register_blueprint(auth_bp)
+app.register_blueprint(ai_bp)
+
 
 @app.route("/")
 def home():

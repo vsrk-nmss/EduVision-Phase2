@@ -1,42 +1,192 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>EduStream | Intelligent Visual Learning</title>
+
     <link rel="stylesheet" href="/static/css/style.css">
 </head>
+
 <body>
+
     <header>
         <h2>EduStream</h2>
         <p>Intelligent Visual Learning Platform</p>
     </header>
 
     <main>
+
         <section class="welcome">
             <h1>Learn Smarter. Learn Anywhere.</h1>
-            <p>Quality education for every student, even with low internet connectivity.</p>
+
+            <p>
+                Quality education for every student,
+                even with low internet connectivity.
+            </p>
+
             <button onclick="showMessage()">Get Started</button>
+
             <p id="message"></p>
         </section>
 
         <section class="features">
+
             <div class="feature">
                 <h3>Live Classroom</h3>
                 <p>Attend interactive online classes.</p>
             </div>
+
             <div class="feature">
                 <h3>AI Study Notes</h3>
                 <p>Generate summaries and quizzes from lectures.</p>
             </div>
+
             <div class="feature">
                 <h3>Offline Learning</h3>
                 <p>Access learning materials with limited connectivity.</p>
             </div>
+
         </section>
+
+        <section class="ai-study">
+
+            <h2>AI Study Materials</h2>
+
+            <p>Upload a lecture and generate learning materials.</p>
+
+            <label for="audioFile">Choose lecture audio:</label>
+
+            <input
+                type="file"
+                id="audioFile"
+                accept="audio/*"
+            >
+
+            <audio
+                id="audioPlayer"
+                controls
+                style="width: 100%; margin-top: 15px;"
+            ></audio>
+
+            <button onclick="uploadLecture()">
+                Transcribe Lecture
+            </button>
+
+            <h3>Lecture Transcript</h3>
+
+            <div id="transcript">
+                Your transcript will appear here.
+            </div>
+
+            <h3>AI Summary</h3>
+
+            <button onclick="createSummary()">
+                Generate Summary
+            </button>
+
+            <div id="summary"></div>
+
+            <h3>AI Quiz</h3>
+
+            <button onclick="createQuiz()">
+                Generate Quiz
+            </button>
+
+            <div id="quiz"></div>
+
+            <h3>Search Lecture</h3>
+
+            <input
+                type="text"
+                id="keyword"
+                placeholder="Enter a keyword"
+            >
+
+            <button onclick="searchLecture()">
+                Search
+            </button>
+
+            <div id="searchResults"></div>
+
+            <h3>Save Study Material</h3>
+
+            <input
+                type="text"
+                id="materialTitle"
+                placeholder="Enter material title"
+            >
+
+            <select id="materialType">
+                <option value="summary">Summary</option>
+                <option value="quiz">Quiz</option>
+            </select>
+
+            <button onclick="saveMaterial()">
+                Submit for Teacher Review
+            </button>
+
+            <p id="saveMessage"></p>
+
+<h3>Teacher Approval Panel</h3>
+
+<button onclick="loadPendingMaterials()">
+    View Pending Materials
+</button>
+
+<div id="pendingMaterials"></div>
+<h3>Approved Study Materials</h3>
+
+<button onclick="loadApprovedMaterials()">
+    View Approved Materials
+</button>
+
+<div id="approvedMaterials"></div>
+
+
+            <!-- WER Accuracy Report -->
+
+            <h3>WER Accuracy Report</h3>
+
+            <p>
+                Compare the correct reference transcript
+                with the generated lecture transcript.
+            </p>
+
+            <label for="referenceText">
+                Reference Transcript:
+            </label>
+
+            <textarea
+                id="referenceText"
+                rows="4"
+                placeholder="Enter the correct reference transcript"
+            ></textarea>
+
+            <label for="hypothesisText">
+                Generated Transcript:
+            </label>
+
+            <textarea
+                id="hypothesisText"
+                rows="4"
+                placeholder="Enter the generated transcript"
+            ></textarea>
+
+            <button onclick="generateWERReport()">
+                Generate WER Report
+            </button>
+
+            <div id="werReport"></div>
+
+        </section>
+
     </main>
 
     <script src="/static/js/script.js"></script>
+
 </body>
 </html>
