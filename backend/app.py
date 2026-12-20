@@ -1,12 +1,20 @@
 
 import os
-from dotenv import load_dotenv
-load_dotenv()
-from flask import Flask, jsonify, render_template
-from routes.auth import auth_bp
-from security import role_required
 import sqlite3
 from pathlib import Path
+
+from dotenv import load_dotenv
+from flask import Flask, jsonify, render_template
+
+from routes.auth import auth_bp
+from security import role_required
+from classroom import classroom_bp
+from ai_study import ai_bp
+
+# Load environment variables
+load_dotenv(Path(__file__).resolve().parent / ".env", override=True)
+
+# Create Flask application
 app = Flask(
     __name__,
     template_folder="../frontend/templates",
@@ -23,14 +31,19 @@ if not app.config["SECRET_KEY"]:
 app.config["SESSION_COOKIE_HTTPONLY"] = True
 app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
 
-# Register authentication routes
+# Register backend blueprints
 app.register_blueprint(auth_bp)
+app.register_blueprint(classroom_bp)
+app.register_blueprint(ai_bp)
 
+
+# Home page
 @app.route("/")
 def home():
     return render_template("index.html")
 
 
+# Health check
 @app.route("/health")
 def health():
     return jsonify({
@@ -39,16 +52,28 @@ def health():
         "status": "healthy"
     })
 
+
+# Live classroom page
+@app.route("/classroom")
+def classroom():
+    return render_template("classroom.html")
+
+
+# Admin access test
 @app.route("/admin-test")
 @role_required("admin")
 def admin_test():
     return jsonify({"message": "Admin access granted"})
 
 
+# Teacher access test
 @app.route("/teacher-test")
 @role_required("teacher")
 def teacher_test():
     return jsonify({"message": "Teacher access granted"})
+
+
+# Admin audit logs
 @app.route("/admin/audit-logs")
 @role_required("admin")
 def get_audit_logs():
@@ -70,5 +95,12 @@ def get_audit_logs():
         }), 200
     finally:
         connection.close()
+
+
+# Start Flask server
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(
+        host="0.0.0.0",
+        port=5000,
+        debug=True
+    )

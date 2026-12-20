@@ -1,0 +1,308 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EduStream | Live Classroom</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/static/css/classroom.css">
+</head>
+
+<body>
+
+<header class="topbar">
+    <div class="brand-section">
+        <div class="brand-icon">E</div>
+        <div class="brand">EduStream</div>
+    </div>
+
+    <div class="class-info">
+        <h2>Live Classroom</h2>
+        <span>Interactive Learning Session</span>
+    </div>
+
+    <div class="live-status" id="liveStatus">
+        ● Connecting...
+    </div>
+</header>
+
+<main class="classroom">
+
+    <section class="main-section">
+
+        <!-- Video Meeting -->
+        <section class="video-section">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">YOUR CLASSROOM</span>
+                    <h2>Live Learning Session</h2>
+                </div>
+                <span class="session-badge">LIVE SESSION</span>
+            </div>
+
+            <div class="video-card" id="videoCard">
+                <div id="jitsi-container"></div>
+                <div class="video-label">EduStream Live Session</div>
+            </div>
+        </section>
+
+        <!-- Slides Presentation -->
+        <section class="slides-panel" id="slidesPanel">
+
+            <div class="slides-header">
+                <h3>📚 Class Presentation</h3>
+                <span id="slidesStatus">Waiting for slides</span>
+            </div>
+
+            <div class="slide-content" id="slideContent">
+                <h2>Welcome to EduStream</h2>
+                <p>Your teacher's presentation will appear here.</p>
+                <p>Audio classroom remains available during low-bandwidth mode.</p>
+            </div>
+
+            <div class="slides-controls">
+                <button id="previousSlideBtn" type="button">
+                    ← Previous
+                </button>
+
+                <span id="slideNumber">Slide 1</span>
+
+                <button id="nextSlideBtn" type="button">
+                    Next →
+                </button>
+            </div>
+
+        </section>
+
+        <!-- Meeting Controls -->
+        <section class="controls-section">
+            <h3>Classroom Controls</h3>
+
+            <div class="controls">
+                <button id="micBtn" type="button">🎤 Mute</button>
+                <button id="cameraBtn" type="button">📷 Camera Off</button>
+                <button id="raiseHandBtn" type="button">✋ Raise Hand</button>
+                <button id="pollBtn" type="button">📊 Poll</button>
+                <button class="leave-btn" id="leaveBtn" type="button">
+                    Leave Class
+                </button>
+            </div>
+        </section>
+
+        <!-- Connection Information -->
+        <section class="info-card">
+            <div class="card-heading">
+                <span class="card-icon">🌐</span>
+                <h3>Connection Information</h3>
+            </div>
+
+            <p id="networkStatus">Checking connection...</p>
+            <p id="bandwidthStatus">
+                Bandwidth: Waiting for meeting connection
+            </p>
+        </section>
+
+        <!-- Participants -->
+        <section class="info-card">
+            <div class="card-heading">
+                <span class="card-icon">👥</span>
+                <h3>Participants</h3>
+                <span class="count-badge" id="participantCount">0</span>
+            </div>
+
+            <div id="participantList">
+                <p>Waiting for participants to join...</p>
+            </div>
+        </section>
+
+        <!-- Raise Hand Queue -->
+        <section class="info-card">
+            <div class="card-heading">
+                <span class="card-icon">✋</span>
+                <h3>Raise-Hand Queue</h3>
+            </div>
+
+            <div id="handQueue">
+                <p>No raised hands yet.</p>
+            </div>
+        </section>
+
+        <!-- Class Poll -->
+        <section class="poll-panel" id="pollPanel" hidden>
+            <div class="card-heading">
+                <span class="card-icon">📊</span>
+                <h3>Class Poll</h3>
+            </div>
+
+            <p>Which topic should we revise?</p>
+            <div id="pollOptions"></div>
+
+            <button id="submitPollBtn" type="button">
+                Submit Vote
+            </button>
+
+            <div id="pollResults"></div>
+            <p id="pollMessage" aria-live="polite"></p>
+        </section>
+
+    </section>
+
+    <!-- Chat Panel -->
+    <aside class="chat-panel">
+
+        <div class="chat-heading">
+            <div class="chat-avatar">💬</div>
+
+            <div>
+                <h3>Class Chat</h3>
+                <span>Connect with your classmates</span>
+            </div>
+        </div>
+
+        <div class="chat-messages" id="chatMessages" aria-live="polite">
+            <p>Welcome to EduStream Live Classroom!</p>
+        </div>
+
+        <form id="chatForm">
+            <input
+                type="text"
+                id="chatInput"
+                placeholder="Type your message..."
+                maxlength="500"
+                aria-label="Chat message"
+                required
+            >
+
+            <button type="submit">Send</button>
+        </form>
+
+        <div class="chat-footer">
+            Be respectful and keep learning together.
+        </div>
+
+    </aside>
+
+</main>
+
+<!-- Jitsi External API -->
+<script src="https://meet.jit.si/external_api.js"></script>
+
+<!-- EduStream Classroom JavaScript -->
+<script src="/static/js/classroom.js"></script>
+
+</body>
+</html>
+
+/* =================================
+   EDUSTREAM SLIDES PRESENTATION
+================================= */
+
+.slides-panel {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin-top: 20px;
+    padding: 20px;
+    background: #ffffff;
+    border: 1px solid #dbe3ef;
+    border-radius: 14px;
+    box-sizing: border-box;
+    gap: 16px;
+}
+
+.slides-panel[hidden] {
+    display: none !important;
+}
+
+.slides-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.slides-header h3 {
+    margin: 0;
+    color: #172554;
+    font-size: 18px;
+}
+
+#slidesStatus {
+    color: #2563eb;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.slide-content {
+    min-height: 260px;
+    padding: 30px;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.slide-content h2 {
+    color: #1e3a8a;
+    margin-bottom: 12px;
+}
+
+.slide-content p {
+    color: #475569;
+    line-height: 1.6;
+}
+
+.slides-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.slides-controls button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.slides-controls button:hover {
+    background: #1d4ed8;
+}
+
+.slides-controls button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#slideNumber {
+    color: #172554;
+    font-weight: 600;
+}
+
+@media (max-width: 600px) {
+    .slides-panel {
+        padding: 14px;
+    }
+
+    .slide-content {
+        min-height: 200px;
+        padding: 18px;
+    }
+}

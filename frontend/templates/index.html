@@ -4,39 +4,155 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EduStream | Intelligent Visual Learning</title>
+    <title>EduVision | Classroom Dashboard</title>
     <link rel="stylesheet" href="/static/css/style.css">
 </head>
 <body>
-    <header>
-        <h2>EduStream</h2>
-        <p>Intelligent Visual Learning Platform</p>
-    </header>
 
-    <main>
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <h2>EduVision</h2>
+        <p class="tagline">Intelligent Learning</p>
+
+        <nav>
+            <a href="#" class="active">Dashboard</a>
+            <a href="#">My Classrooms</a>
+            <a href="#">Live Classes</a>
+            <a href="#aiStudySection">AI Study Assistant</a>
+            <a href="#">Study Materials</a>
+            <a href="#">Announcements</a>
+            <a href="#">Settings</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            Learning made smarter.
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>Student Dashboard</h2>
+                <p>Welcome to your learning space</p>
+            </div>
+            <div class="profile">Student</div>
+        </header>
+
         <section class="welcome">
-            <h1>Learn Smarter. Learn Anywhere.</h1>
-            <p>Quality education for every student, even with low internet connectivity.</p>
-            <button onclick="showMessage()">Get Started</button>
-            <p id="message"></p>
+            <h1>Welcome back!</h1>
+            <p>Continue learning and explore your classrooms.</p>
         </section>
 
-        <section class="features">
-            <div class="feature">
-                <h3>Live Classroom</h3>
-                <p>Attend interactive online classes.</p>
+        <section class="stats">
+            <div class="stat-card">
+                <h3>Total Classrooms</h3>
+                <h2>04</h2>
             </div>
-            <div class="feature">
-                <h3>AI Study Notes</h3>
-                <p>Generate summaries and quizzes from lectures.</p>
+
+            <div class="stat-card">
+                <h3>Upcoming Classes</h3>
+                <h2>02</h2>
             </div>
-            <div class="feature">
-                <h3>Offline Learning</h3>
-                <p>Access learning materials with limited connectivity.</p>
+
+            <div class="stat-card">
+                <h3>Study Materials</h3>
+                <h2>12</h2>
             </div>
         </section>
+
+        <section class="section">
+            <h2>My Classrooms</h2>
+
+            <div class="classroom-grid">
+                <div class="classroom-card">
+                    <h3>Computer Networks</h3>
+                    <p>Teacher: Faculty Member</p>
+                    <p>Students: 45</p>
+                    <button onclick="openClassroom('Computer Networks')">
+                        Open Classroom
+                    </button>
+                </div>
+
+                <div class="classroom-card">
+                    <h3>Artificial Intelligence</h3>
+                    <p>Teacher: Faculty Member</p>
+                    <p>Students: 38</p>
+                    <button onclick="openClassroom('Artificial Intelligence')">
+                        Open Classroom
+                    </button>
+                </div>
+
+                <div class="classroom-card">
+                    <h3>Database Management</h3>
+                    <p>Teacher: Faculty Member</p>
+                    <p>Students: 42</p>
+                    <button onclick="openClassroom('Database Management')">
+                        Open Classroom
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Upcoming Live Classes</h2>
+            <div class="info-card">
+                <h3>Computer Networks</h3>
+                <p>Scheduled session - Check with your teacher for timing.</p>
+                <button onclick="joinClass()">Join Class</button>
+            </div>
+        </section>
+
+        <!-- AI STUDY ASSISTANT -->
+        <section class="section" id="aiStudySection">
+            <h2>AI Study Assistant</h2>
+
+            <div class="info-card">
+                <h3>Generate Study Materials from Lectures</h3>
+
+                <p>
+                    Convert your lecture text into easy summaries,
+                    important notes, MCQs and key concepts using AI.
+                </p>
+
+                <textarea
+                    id="lectureText"
+                    rows="8"
+                    placeholder="Paste your lecture text here..."
+                    style="width:100%; padding:12px; margin:12px 0; box-sizing:border-box; border:1px solid #ccc; border-radius:8px; font-family:inherit;"
+                ></textarea>
+
+                <button
+                    id="generateStudyBtn"
+                    type="button"
+                    onclick="generateStudyAids()"
+                >
+                    Generate Study Materials
+                </button>
+
+                <p id="aiStatus" role="status"></p>
+
+                <div
+                    id="studyResults"
+                    style="white-space:pre-wrap; margin-top:15px;"
+                ></div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Recent Announcements</h2>
+            <div class="info-card">
+                <p>
+                    Welcome to EduVision! Check your classroom
+                    for new learning materials.
+                </p>
+            </div>
+        </section>
+
     </main>
+</div>
 
-    <script src="/static/js/script.js"></script>
+<script src="/static/js/script.js"></script>
 </body>
 </html>
