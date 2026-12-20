@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.env
+*.key
+*.lic
+backend/*.mp4
+backend/*.dat
+backend/data/
+backend/quiz_scores.json
+backend/watch_time.json
+backend/dropoff_data.json
