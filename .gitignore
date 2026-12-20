@@ -1,3 +1,4 @@
+@'
 # Environment variables and secrets
 .env
 .env.*
@@ -13,3 +14,15 @@ __pycache__/
 # Virtual environments
 venv/
 .venv/
+
+# R3 generated test data
+backend/data/
+backend/*_data.json
+backend/*_scores.json
+backend/*_time.json
+backend/video_durations.json
+
+# Encryption keys
+video_encryption.key
+backend/video_encryption.key
+'@ | Set-Content .\.gitignore -Encoding ASCII

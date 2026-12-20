@@ -7,6 +7,8 @@ from dotenv import load_dotenv
 from flask import Flask, jsonify, render_template
 
 from routes.auth import auth_bp
+from routes.r3 import r3_bp
+from routes.r3_teacher import teacher_r3_bp
 from security import role_required
 from classroom import classroom_bp
 from ai_study import ai_bp
@@ -33,6 +35,8 @@ app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
 
 # Register backend blueprints
 app.register_blueprint(auth_bp)
+app.register_blueprint(r3_bp)
+app.register_blueprint(teacher_r3_bp)
 app.register_blueprint(classroom_bp)
 app.register_blueprint(ai_bp)
 
